@@ -1,0 +1,19 @@
+import { Controller, Post, Body } from '@nestjs/common';
+import { AuthService } from './auth.service';
+import { CreateUserDto } from 'src/dtos/createUser.dto';
+import { LoginUserDto } from 'src/dtos/loginUser.dto';
+
+@Controller('auth')
+export class AuthController {
+  constructor(private readonly authService: AuthService) {}
+
+  @Post('register')
+  public register(@Body() createUserBody: CreateUserDto) {
+    return this.authService.register(createUserBody);
+  }
+
+  @Post('login')
+  public login(@Body() loginUserBody: LoginUserDto) {
+    return this.authService.login(loginUserBody);
+  }
+}
