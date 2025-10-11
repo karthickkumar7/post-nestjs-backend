@@ -1,4 +1,5 @@
 import { UserEntity } from './entities/user.entity';
+import { Request } from 'express';
 
 export type TUserResponse<T> = {
   data?: T;
@@ -16,6 +17,8 @@ export type TDatabaseResponse<T> = {
   code: number;
 };
 
+export type TPostResponse<T> = Omit<TUserResponse<T>, 'token'>;
+
 export enum ERole {
   USER = 'user',
   ADMIN = 'admin',
@@ -27,4 +30,8 @@ export type TJwtPayload = {
     username: string;
   };
   role: ERole;
+};
+
+export type TExtendedRequest = Request & {
+  user?: TJwtPayload;
 };

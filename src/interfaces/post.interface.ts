@@ -1,31 +1,72 @@
 // TODO args and =>
 
+import { CreatePostDto } from 'src/dtos/createPost.dto';
+import { UpdatePostDto } from 'src/dtos/updatePost.dto';
+import { PostEntity } from 'src/entities/post.entity';
+import { UserEntity } from 'src/entities/user.entity';
+import { TDatabaseResponse, TExtendedRequest, TPostResponse } from 'src/types';
+
+// CONTROLLER
 export interface IPostController {
-  createPost(createPostBody: any): void;
+  createPost(
+    req: TExtendedRequest,
+    createPostBody: CreatePostDto,
+  ): Promise<TPostResponse<PostEntity>>;
 
-  getPosts(): void;
+  getAllPosts(): Promise<TPostResponse<PostEntity[]>>;
 
-  getPostById(id: string): void;
+  getUserPosts(req: TExtendedRequest): Promise<TPostResponse<PostEntity[]>>;
 
-  deletePostById(id: string): void;
+  getPostById(id: PostEntity['id']): Promise<TPostResponse<PostEntity>>;
+
+  deletePostById(id: PostEntity['id']): Promise<TPostResponse<null>>;
+
+  updatePostById(
+    id: PostEntity['id'],
+    updatePostBody: UpdatePostDto,
+  ): Promise<TPostResponse<PostEntity>>;
 }
 
+// SERVICE
 export interface IPostService {
-  savePost(): void;
+  savePost(
+    id: UserEntity['id'],
+    createPostBody: CreatePostDto,
+  ): Promise<TPostResponse<PostEntity>>;
 
-  getPosts(): void;
+  getAllPosts(): Promise<TPostResponse<PostEntity[]>>;
 
-  getPostById(id: string): void;
+  getUserPosts(id: UserEntity['id']): Promise<TPostResponse<PostEntity[]>>;
 
-  deletePostById(id: string): void;
+  getPostById(id: PostEntity['id']): Promise<TPostResponse<PostEntity>>;
+
+  deletePostById(id: PostEntity['id']): Promise<TPostResponse<null>>;
+
+  updatePostById(
+    id: PostEntity['id'],
+    updatePostBody: UpdatePostDto,
+  ): Promise<TPostResponse<PostEntity>>;
 }
 
+// REPOSITORY
 export interface IPostRepository {
-  savePost(createPostBody: any): void;
+  savePost(
+    userId: UserEntity['id'],
+    createPostBody: CreatePostDto,
+  ): Promise<TDatabaseResponse<PostEntity>>;
 
-  getPosts(): void;
+  getAllPosts(): Promise<TDatabaseResponse<PostEntity[]>>;
 
-  getPostById(id: string): void;
+  getUserPosts(
+    userId: UserEntity['id'],
+  ): Promise<TDatabaseResponse<PostEntity[]>>;
 
-  deletePostById(id: string): void;
+  getPostById(id: PostEntity['id']): Promise<TDatabaseResponse<PostEntity>>;
+
+  deletePostById(id: PostEntity['id']): Promise<TDatabaseResponse<null>>;
+
+  updatePostById(
+    id: PostEntity['id'],
+    updatePostBody: UpdatePostDto,
+  ): Promise<TDatabaseResponse<PostEntity>>;
 }

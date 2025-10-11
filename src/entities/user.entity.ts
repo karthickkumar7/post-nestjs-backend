@@ -1,6 +1,6 @@
 import { ERole } from 'src/types';
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
-import { PhotoEntity } from './post.entity';
+import { PostEntity } from './post.entity';
 
 @Entity()
 export class UserEntity {
@@ -22,6 +22,6 @@ export class UserEntity {
   @Column({ default: ERole.USER })
   role: ERole;
 
-  @OneToMany(() => PhotoEntity, (post) => post.user)
-  posts: PhotoEntity[];
+  @OneToMany(() => PostEntity, (post) => post.user)
+  posts: PostEntity['id'][];
 }

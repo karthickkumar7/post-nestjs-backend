@@ -1,9 +1,9 @@
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from 'src/dtos/createUser.dto';
 import { LoginUserDto } from 'src/dtos/loginUser.dto';
 import { UserEntity } from 'src/entities/user.entity';
-import { IAuthService } from 'src/interfaces/auth.interface';
-import { ERole, TJwtPayload, TUserResponse, TUserStripped } from 'src/types';
+import { IAuthService } from 'src/interfaces';
+import { TJwtPayload, TUserResponse, TUserStripped } from 'src/types';
 import { JwtService, JwtSignOptions } from '@nestjs/jwt';
 import { UserService } from 'src/user/user.service';
 import { ConfigService } from '@nestjs/config';

@@ -5,7 +5,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { UserSqliteRepo } from './user.sqlite.repo';
-import { IUserService } from 'src/interfaces/user.interface';
+import { IUserService } from 'src/interfaces';
 import { CreateUserDto } from 'src/dtos/createUser.dto';
 import { UserEntity } from 'src/entities/user.entity';
 import { TDatabaseResponse, TUserStripped } from 'src/types';

@@ -1,7 +1,8 @@
-import { Column, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { UserEntity } from './user.entity';
 
-export class PhotoEntity {
+@Entity()
+export class PostEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
@@ -11,6 +12,9 @@ export class PhotoEntity {
   @Column()
   description: string;
 
+  @Column()
+  likes: string;
+
   @ManyToOne(() => UserEntity, (user) => user.posts)
-  user: UserEntity;
+  user: UserEntity['id'];
 }
