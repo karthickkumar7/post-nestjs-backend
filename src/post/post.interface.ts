@@ -1,9 +1,9 @@
 // TODO args and =>
 
-import { CreatePostDto } from 'src/dtos/createPost.dto';
-import { UpdatePostDto } from 'src/dtos/updatePost.dto';
-import { PostEntity } from 'src/entities/post.entity';
-import { UserEntity } from 'src/entities/user.entity';
+import { CreatePostDto } from 'src/post/dto/createPost.dto';
+import { UpdatePostDto } from 'src/post/dto/updatePost.dto';
+import { PostEntity } from 'src/user/entities/post.entity';
+import { UserEntity } from 'src/user/entities/user.entity';
 import { TDatabaseResponse, TExtendedRequest, TPostResponse } from 'src/types';
 
 // CONTROLLER

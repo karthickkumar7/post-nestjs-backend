@@ -1,5 +1,5 @@
-import { CreateUserDto } from 'src/dtos/createUser.dto';
-import { UserEntity } from 'src/entities/user.entity';
+import { CreateUserDto } from 'src/auth/dto/createUser.dto';
+import { UserEntity } from 'src/user/entities/user.entity';
 import { TDatabaseResponse, TUserResponse, TUserStripped } from 'src/types';
 
 //

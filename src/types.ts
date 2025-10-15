@@ -1,4 +1,4 @@
-import { UserEntity } from './entities/user.entity';
+import { UserEntity } from './user/entities/user.entity';
 import { Request } from 'express';
 
 export type TUserResponse<T> = {

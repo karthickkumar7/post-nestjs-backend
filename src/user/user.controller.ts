@@ -1,8 +1,8 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { UserService } from './user.service';
 import { TUserResponse, TUserStripped } from 'src/types';
-import { UserEntity } from 'src/entities/user.entity';
-import { IUserController } from 'src/interfaces';
+import { UserEntity } from 'src/user/entities/user.entity';
+import { IUserController } from './user.interface';
 
 @Controller('user')
 export class UserController implements IUserController {

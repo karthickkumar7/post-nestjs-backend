@@ -1,7 +1,7 @@
 import { InternalServerErrorException, HttpStatus } from '@nestjs/common';
-import { CreateUserDto } from 'src/dtos/createUser.dto';
-import { UserEntity } from 'src/entities/user.entity';
-import { IUserRepository } from 'src/interfaces';
+import { CreateUserDto } from 'src/auth/dto/createUser.dto';
+import { UserEntity } from './entities/user.entity';
+import { IUserRepository } from './user.interface';
 import { TDatabaseResponse, TUserStripped } from 'src/types';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

@@ -5,7 +5,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { UserEntity, PostEntity } from './entities';
+import { UserEntity, PostEntity } from './user/entities';
 import { PostModule } from './post/post.module';
 
 @Module({

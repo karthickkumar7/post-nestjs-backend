@@ -4,11 +4,11 @@ import {
   InternalServerErrorException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CreatePostDto } from 'src/dtos/createPost.dto';
-import { UpdatePostDto } from 'src/dtos/updatePost.dto';
-import { PostEntity } from 'src/entities/post.entity';
-import { UserEntity } from 'src/entities/user.entity';
-import { IPostRepository } from 'src/interfaces';
+import { CreatePostDto } from 'src/post/dto/createPost.dto';
+import { UpdatePostDto } from 'src/post/dto/updatePost.dto';
+import { PostEntity } from 'src/user/entities/post.entity';
+import { UserEntity } from 'src/user/entities/user.entity';
+import { IPostRepository } from './post.interface';
 import { TDatabaseResponse } from 'src/types';
 import { Repository } from 'typeorm';
 

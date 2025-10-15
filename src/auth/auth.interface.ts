@@ -1,5 +1,5 @@
-import { CreateUserDto } from 'src/dtos/createUser.dto';
-import { LoginUserDto } from 'src/dtos/loginUser.dto';
+import { CreateUserDto } from 'src/auth/dto/createUser.dto';
+import { LoginUserDto } from 'src/auth/dto/loginUser.dto';
 import type { TUserResponse, TUserStripped } from 'src/types';
 
 // CONTROLLER

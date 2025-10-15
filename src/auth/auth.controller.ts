@@ -1,8 +1,8 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { CreateUserDto } from 'src/dtos/createUser.dto';
-import { LoginUserDto } from 'src/dtos/loginUser.dto';
-import { IAuthController } from 'src/interfaces/';
+import { CreateUserDto } from 'src/auth/dto/createUser.dto';
+import { LoginUserDto } from 'src/auth/dto/loginUser.dto';
+import { IAuthController } from './auth.interface';
 
 @Controller('auth')
 export class AuthController implements IAuthController {

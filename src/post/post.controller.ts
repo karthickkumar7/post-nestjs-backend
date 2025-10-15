@@ -9,13 +9,13 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { IPostController } from 'src/interfaces';
+import { IPostController } from './post.interface';
 import { PostService } from './post.service';
-import { PostEntity } from 'src/entities/post.entity';
+import { PostEntity } from 'src/user/entities/post.entity';
 import type { TExtendedRequest, TPostResponse } from 'src/types';
-import { CreatePostDto } from 'src/dtos/createPost.dto';
-import { AuthTokenGuard } from 'src/guards/validate.token.guard';
-import { UpdatePostDto } from 'src/dtos/updatePost.dto';
+import { CreatePostDto } from 'src/post/dto/createPost.dto';
+import { AuthTokenGuard } from 'src/middlewares/validate.token.guard';
+import { UpdatePostDto } from 'src/post/dto/updatePost.dto';
 
 @Controller('post')
 export class PostController implements IPostController {

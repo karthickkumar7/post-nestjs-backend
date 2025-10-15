@@ -5,9 +5,9 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { UserSqliteRepo } from './user.sqlite.repo';
-import { IUserService } from 'src/interfaces';
-import { CreateUserDto } from 'src/dtos/createUser.dto';
-import { UserEntity } from 'src/entities/user.entity';
+import { IUserService } from './user.interface';
+import { CreateUserDto } from 'src/auth/dto/createUser.dto';
+import { UserEntity } from 'src/user/entities/user.entity';
 import { TDatabaseResponse, TUserStripped } from 'src/types';
 import { hash } from 'bcrypt';
 

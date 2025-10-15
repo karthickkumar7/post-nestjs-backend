@@ -1,13 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUserDto } from 'src/dtos/createUser.dto';
-import { LoginUserDto } from 'src/dtos/loginUser.dto';
-import { UserEntity } from 'src/entities/user.entity';
-import { IAuthService } from 'src/interfaces';
+import { CreateUserDto } from 'src/auth/dto/createUser.dto';
+import { LoginUserDto } from 'src/auth/dto/loginUser.dto';
+import { UserEntity } from 'src/user/entities/user.entity';
+import { IAuthService } from './auth.interface';
 import { TJwtPayload, TUserResponse, TUserStripped } from 'src/types';
 import { JwtService, JwtSignOptions } from '@nestjs/jwt';
 import { UserService } from 'src/user/user.service';
 import { ConfigService } from '@nestjs/config';
-// import { createJwtTokens } from 'src/utils/helpers';
 
 @Injectable()
 export class AuthService implements IAuthService {
